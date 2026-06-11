@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Grazyelle ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4d6d,#ff8fab);
+    font-family:Arial,sans-serif;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    max-width:800px;
+    padding:30px;
+    z-index:2;
+}
+
+h1{
+    font-size:2.8rem;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:1.4rem;
+    font-weight:normal;
+    margin-bottom:25px;
+}
+
+#contador{
+    background:rgba(255,255,255,0.15);
+    border-radius:20px;
+    padding:25px;
+    font-size:1.4rem;
+    line-height:1.8;
+    backdrop-filter:blur(6px);
+}
+
+.coracao{
+    position:absolute;
+    color:rgba(255,255,255,0.5);
+    animation:subir linear forwards;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+@media (max-width:600px){
+    h1{
+        font-size:2rem;
+    }
+
+    h2{
+        font-size:1.1rem;
+    }
+
+    #contador{
+        font-size:1.2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ Você é o amor da minha vida ❤️</h1>
+
+    <h2>Grazyelle Luiza Mascarenhas Bernardo</h2>
+
+    <div id="contador"></div>
+</div>
+
+<script>
+const dataInicio = new Date(2023, 1, 16, 0, 0, 0);
+
+function atualizarContador() {
+    const agora = new Date();
+
+    let diff = agora - dataInicio;
+
+    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff %= (1000 * 60 * 60 * 24);
+
+    const horas = Math.floor(diff / (1000 * 60 * 60));
+    diff %= (1000 * 60 * 60);
+
+    const minutos = Math.floor(diff / (1000 * 60));
+    diff %= (1000 * 60);
+
+    const segundos = Math.floor(diff / 1000);
+
+    document.getElementById("contador").innerHTML = `
+        Estamos escrevendo nossa história há:<br><br>
+        ❤️ <strong>${dias}</strong> dias<br>
+        ❤️ <strong>${horas}</strong> horas<br>
+        ❤️ <strong>${minutos}</strong> minutos<br>
+        ❤️ <strong>${segundos}</strong> segundos
+    `;
+}
+
+atualizarContador();
+setInterval(atualizarContador, 1000);
+
+function criarCoracao() {
+    const coracao = document.createElement("div");
+
+    coracao.classList.add("coracao");
+    coracao.innerHTML = "❤️";
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = (Math.random() * 30 + 15) + "px";
+    coracao.style.animationDuration = (Math.random() * 5 + 6) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 11000);
+}
+
+setInterval(criarCoracao, 400);
+</script>
+
+</body>
+</html>
